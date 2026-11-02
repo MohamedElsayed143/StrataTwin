@@ -1,14 +1,53 @@
-  Data Architecture & Communication Strategy
+   
+StrataTwin       Data Architecture & Database Design Plan
 
- 1. Protocol Comparison & Recommendation
-We evaluated REST API and MQTT for our IoT communication. REST API uses a request-response model with high header overhead, making it heavy and poor for real-time streams. MQTT uses a lightweight publish-subscribe model with a tiny 2-byte header, ultra-low power consumption, and instant delivery. Therefore, MQTT is selected for primary sensor telemetry, while REST API is kept for initial device registration and fallback.
+Phase: 0 is Research & Planning  
+Issue: Database Schema & Data Architecture Design  
+Status: Architecture proposal (not yet fully implemented)  
+Related hardware & backend:** ESP32 Microcontrollers, FastAPI Backend Engine, Relational Storage  
 
-2. Data Flow Pipeline
-The data flows sequentially from the physical hardware to the database. The ESP32 sensors capture metrics and transmit them via Wi-Fi using MQTT to a central broker. The FastAPI backend engine listens to the broker to ingest incoming messages instantly and persist them into storage.
-Flow: [ESP32 Sensors] -> [MQTT Broker] -> [Backend Engine] -> [Database]
 
- 3. Sensor JSON Payload Structure
-All telemetry data sent by the ESP32 follows a standardized JSON format containing device identification, timestamps, metrics, and hardware health status.
+
+1. Purpose
+The purpose of the data architecture in StrataTwin is to establish a robust, scalable, and structured environment for storing, querying, and managing high-frequency sensor streams alongside persistent device metadata.
+
+The system must efficiently capture telemetry logs without locking core registry tables.
+The system **must not** compromise data integrity or introduce significant write latencies during peak sensor transmission intervals. The primary goal is to maintain a reliable, query-optimized persistence layer.
+
+
+
+2. Core Architecture & Communication Protocols
+To establish a seamless data pipeline, the architecture evaluates and incorporates two primary communication methodologies:
+MQTT Protocol: Utilized for lightweight, asynchronous, high-frequency telemetry streaming from distributed ESP32 nodes.
+REST API:Utilized for synchronous operations, device onboarding, authentication handshakes, and system configuration fallbacks.
+
+
+
+3. End-to-End Data Flow Pipeline
+The data flows sequentially and securely from the hardware layer down to the persistent database:
+1. Physical Sensing Layer: ESP32 microcontrollers capture real-time environmental metrics (temperature, humidity, vibration).
+2. Edge Transmission Layer: Data packets are serialized into a standardized JSON structure and transmitted securely over Wi-Fi via MQTT.
+3. Backend Ingestion Layer: The FastAPI backend asynchronously captures incoming telemetry messages via an active broker subscription.
+4. Persistence Layer: The backend validates and commits the records into the database storage engine.
+
+- Pipeline Flow Representation:
+[ESP32 Microcontrollers]
+│ (Wi-Fi / MQTT)
+▼
+[Central MQTT Broker]
+│ (Async Subscription)
+▼
+[FastAPI Backend Engine]
+│ (Validation & Processing)
+▼
+[Database Storage Engine]
+
+
+
+
+ 4. Standardized Sensor JSON Payload Structure
+To ensure data uniformity and seamless parsing across microservices, all incoming telemetry payloads adhere to the following schema:
+
 json
 {
   "device_id": "ESP32-STRATA-01",
@@ -23,11 +62,35 @@ json
     "rssi": -65
   }
 }
-4. Database Schema Design
-To optimize database performance, data is split into two structures. The devices table handles static metadata like ID, name, location, and status. The sensor readings table acts as a time-series log to store high-frequency metric records efficiently.
+5. Database Schema Design
+To balance write performance for continuous telemetry with structural integrity for static entities, the database is split into two core entities:
 
-5. REST API Endpoints
-The backend exposes specific REST routes to manage the system and feed the frontend applications. These include endpoints for registering new ESP32 boards, fetching the latest sensor reading snapshot, and querying historical telemetry analytics.
+Devices Table (Static Metadata):
 
-6. Failure & Recovery Strategy
-To ensure network resilience and prevent data loss, the ESP32 uses local flash caching via LittleFS when Wi-Fi drops. Reconnection relies on an exponential backoff strategy to prevent network flooding, followed by automatic queue syncing once connectivity is restored. Additionally, MQTT QoS 1 and Last Will & Testament are implemented for reliable delivery and instant offline detection.
+Manages permanent device registry information.
+
+Contains fields such as device_id (Primary Key), device name, physical deployment location, registration timestamp, and operational status flags.
+
+Sensor Readings Table (Time-Series Log):
+
+Acts as an optimized high-frequency log table.
+
+Contains fields such as reading_id, device_id (Foreign Key), timestamp indices, and individual metric columns to ensure fast historical aggregation.
+
+6. Main Backend API Endpoints
+The backend engine exposes a well-defined set of RESTful endpoints:
+
+POST /api/v1/devices/register - Registers a new ESP32 hardware board into the system database.
+
+GET /api/v1/telemetry/latest/{device_id} - Fetches the most recent snapshot reading for a specific device.
+
+GET /api/v1/telemetry/history - Queries historical telemetry metrics filtered by date ranges, device identifiers, and metric types.
+
+7. Connection Failure & Recovery Strategy
+To ensure high resilience against unstable network conditions:
+
+Local Flash Caching: When Wi-Fi connectivity drops, the ESP32 redirects telemetry logging to local flash memory using LittleFS storage.
+
+Exponential Backoff: Reconnection attempts use an intelligent backoff algorithm with randomized jitter to prevent server congestion.
+
+Queue Syncing & QoS: Implements MQTT QoS Level 1 to guarantee at-least-once message delivery, alongside Last Will & Testament (LWT) configurations for offline detection.

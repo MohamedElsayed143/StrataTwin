@@ -32,6 +32,21 @@ Babylon.js is a good alternative if we want built-in tools.
 Start with a simple model built from code for the prototype, then move to a glTF model made in Blender for a more realistic look.
 
 ## 3. Sensors Display
+
+
+### Approach
+Each sensor is shown as a small marker (a sphere or icon) placed at its real position on the 3D bridge model.
+
+### Status Colors
+- **Green**: sensor is working and values are normal.
+- **Yellow**: values are close to the limit (warning).
+- **Red**: values are abnormal (alert).
+- **Gray**: sensor is offline.
+
+### Interaction
+Clicking a marker opens a small panel with the sensor name, type, latest reading, and a mini vibration graph.
+
+
 ## 4. Abnormal Regions
 ## 5. Dashboard Layout
 ## 6. Graphs & Alerts

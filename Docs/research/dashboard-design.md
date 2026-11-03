@@ -63,5 +63,35 @@ When sensor readings become abnormal, the affected part of the 3D bridge is high
 - The region returns to normal color once readings are back within limits.
 
 ## 5. Dashboard Layout
+
+### Overview
+The dashboard is a single screen built around the 3D bridge model. The operator sees the bridge state first, and details only when needed.
+
+### Layout Areas
+- **Top bar**: project name, overall bridge status (Normal / Warning / Alert), connection status, and last update time.
+- **Center (about 60% of the screen)**: the 3D bridge view with sensor markers and highlighted abnormal regions.
+- **Right panel**: details for the selected sensor or region (name, type, latest reading, mini vibration graph).
+- **Bottom panel**: live vibration graphs and the recent alerts list (see Section 6).
+- **Left sidebar**: sensor list with status colors, plus filters (sensor type, status).
+
+### Layout Sketch
++--------------------------------------------------+
+| StrataTwin | Status: Normal | Online | 12:30:05  |
++----------+---------------------------+-----------+
+| Sensors  |                           | Selected  |
+| list &   |      3D Bridge View       | sensor /  |
+| filters  |   (markers + highlights)  | region    |
+|          |                           | details   |
++----------+---------------------------+-----------+
+| Vibration graphs          | Recent alerts         |
++--------------------------------------------------+
+
+### Behavior
+- Clicking a marker or a sensor in the list selects it in both places and fills the right panel.
+- A new alert appears in the alerts list and highlights the affected region in the 3D view.
+- Clicking an alert focuses the camera on the affected region.
+- On small screens, the side panels collapse into drawers so the 3D view stays visible.
+
+
 ## 6. Graphs & Alerts
 ## 7. Wireframes

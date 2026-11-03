@@ -11,6 +11,7 @@ A 3D library is a ready-made tool that lets us show 3D models (like our bridge) 
 - **CesiumJS**: made for real-world maps and locations.
 
 ### Comparison Table
+
 | Criteria | Three.js | Babylon.js | CesiumJS |
 |---|---|---|---|
 | Ease of learning | Medium | Easier | Harder |

@@ -117,6 +117,30 @@ Each alert shows:
 - An alert is marked as resolved automatically once readings return to normal.
 - The operator can acknowledge an alert so it stops blinking.
 
-
-
 ## 7. Wireframes
+### Main Dashboard
+
+```
++------------------------------------------------------+
+| StrataTwin | Status: Normal | Online | 12:30:05      |
++------------+----------------------------+------------+
+| Sensors    |                            | Selected   |
+| [Filter v] |                            | Sensor     |
+| o S1 Green |      3D Bridge View        | ---------- |
+| o S2 Green |                            | Name: S2   |
+| o S3 Gray  |    (o)       (o)           | Type: Vib  |
+|            |        (o)                 | Reading:   |
+|            |                            |  0.4 mm/s  |
+|            |                            | [mini      |
+|            |                            |  graph]    |
++------------+----------------------------+------------+
+| Vibration Graph (5m | 1h | 24h)  | Recent Alerts     |
+| ~~~~~~~~~/\~~~~~~~~~~~~~~~~~~~~  | ! S4 Warning 12:10|
+| ---- warning limit ----          | ! S2 Alert   11:55|
++------------------------------------------------------+
+```
+
+### Alert State
+
+```
++----------------------------------------

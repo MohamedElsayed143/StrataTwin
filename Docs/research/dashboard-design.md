@@ -94,4 +94,29 @@ The dashboard is a single screen built around the 3D bridge model. The operator 
 
 
 ## 6. Graphs & Alerts
+### Graphs
+- **Live vibration graph**: shows the latest readings of the selected sensor, updated in real time.
+- **Time range**: the operator can switch between last 5 minutes, 1 hour, and 24 hours.
+- **Threshold lines**: warning (yellow) and alert (red) limits are drawn on the graph so the operator sees how close the reading is.
+- **Multi-sensor view**: the operator can compare up to 3 sensors on the same graph.
+
+### Alerts
+- **Warning**: reading passes the warning limit. Shown in yellow.
+- **Alert**: reading passes the critical limit. Shown in red.
+- **Offline**: sensor stopped sending data. Shown in gray.
+
+Each alert shows:
+- Sensor name and location
+- Alert level
+- Reading value and time
+
+### Alert Behavior
+- New alerts appear at the top of the recent alerts list.
+- The affected region is highlighted in the 3D view (see Section 4).
+- Clicking an alert selects the sensor and focuses the camera on it.
+- An alert is marked as resolved automatically once readings return to normal.
+- The operator can acknowledge an alert so it stops blinking.
+
+
+
 ## 7. Wireframes

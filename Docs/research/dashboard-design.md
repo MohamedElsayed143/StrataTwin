@@ -48,6 +48,20 @@ Clicking a marker opens a small panel with the sensor name, type, latest reading
 
 
 ## 4. Abnormal Regions
+
+
+### Approach
+When sensor readings become abnormal, the affected part of the 3D bridge is highlighted so the operator can see the problem location immediately.
+
+### Highlighting Methods
+- **Color change**: the bridge section turns yellow (warning) or red (alert).
+- **Glow or pulse**: the abnormal area blinks softly to attract attention.
+- **Heatmap**: colors fade from green to red based on vibration level across the bridge.
+
+### Behavior
+- Clicking a highlighted region shows which sensors are affected and their readings.
+- The region returns to normal color once readings are back within limits.
+
 ## 5. Dashboard Layout
 ## 6. Graphs & Alerts
 ## 7. Wireframes

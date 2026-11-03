@@ -23,6 +23,14 @@ Reasons: largest community, flexible for custom bridge models and sensor markers
 Babylon.js is a good alternative if we want built-in tools.
 
 ## 2. Bridge Model
+
+### Approaches
+1. **Build with code**: use simple shapes (boxes, cylinders) to form the deck, pillars and cables. Fast, good for a first prototype.
+2. **Model in Blender**: design a detailed bridge, export it as a glTF file, and load it in the web page. Looks more realistic.
+
+### Recommendation
+Start with a simple model built from code for the prototype, then move to a glTF model made in Blender for a more realistic look.
+
 ## 3. Sensors Display
 ## 4. Abnormal Regions
 ## 5. Dashboard Layout

@@ -18,7 +18,9 @@ A 3D library is a ready-made tool that lets us show 3D models (like our bridge) 
 | Best for | Custom 3D scenes | Quick dashboards | Real-world maps |
 
 ### Recommendation
-To be completed after testing.
+We recommend Three.js (with React Three Fiber if the frontend uses React).
+Reasons: largest community, flexible for custom bridge models and sensor markers, and supports real-time updates.
+Babylon.js is a good alternative if we want built-in tools.
 
 ## 2. Bridge Model
 ## 3. Sensors Display

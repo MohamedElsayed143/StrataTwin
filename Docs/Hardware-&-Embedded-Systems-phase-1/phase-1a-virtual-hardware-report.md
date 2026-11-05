@@ -1,3 +1,4 @@
+# StrataTwin — Phase 0 Final Report
 **Project:** StrataTwin — Bridge Vibration Monitoring  
 **Reporting date:** 5 November 2026  
 **Phase 1A:** Virtual Hardware (Wokwi) — implemented; validation evidence partially complete  

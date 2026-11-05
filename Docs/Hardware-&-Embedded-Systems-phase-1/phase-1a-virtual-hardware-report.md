@@ -2,7 +2,7 @@
 **Project:** StrataTwin — Bridge Vibration Monitoring  
 **Reporting date:** 5 November 2026  
 **Phase 1A:** Virtual Hardware (Wokwi) — implemented; validation evidence partially complete  
-**Phase 1B:** Physical Hardware Validation — pending
+**Phase 1B:** Physical Hardware Validation — `pending`
 
 > This report analyzes the supplied Wokwi/serial telemetry log. `ADXL345_Mock` readings are simulated and must not be represented as physical bridge measurements.
 
@@ -16,7 +16,7 @@ Build and exercise the virtual ESP32 data-acquisition pipeline: generate three-a
 - Logs: [`phase-1a-virtual-telemetry.log`](https://github.com/MohamedElsayed143/StrataTwin/blob/Hardware-%26-Embedded-Systems/Data/phase-1a-virtual-telemetry.log)
 - Branch: [`Hardware-&-Embedded-Systems`](https://github.com/MohamedElsayed143/StrataTwin/tree/Hardware-%26-Embedded-Systems)
 - Phase 0 research: [`Docs/hardware-research.md`](https://github.com/MohamedElsayed143/StrataTwin/blob/Hardware-%26-Embedded-Systems/Docs/Research-phase-0/hardware-research.md) 
-- Wokwi project URL: [**Source**](https://wokwi.com/projects/479868644322407425)
+- Wokwi project URL: [**here**](https://wokwi.com/projects/479868644322407425)
 
 The source link is provided as the project reference. The metrics below are calculated from the supplied telemetry log.
 

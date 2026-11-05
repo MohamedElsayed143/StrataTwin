@@ -104,7 +104,6 @@ This gravity-offset calculation is an approximation, not tilt compensation or ca
 
 ### 1. NORMAL — HEALTHY
 `Baseline`
-
 - Very low X/Y fluctuations.
 - Stable Z-axis around 1g.
 - Lowest vibration intensity.
@@ -130,9 +129,8 @@ This gravity-offset calculation is an approximation, not tilt compensation or ca
 * Large acceleration spikes.
 * Approximately 13.64× normal dynamic RMS.
 
-### 7.2 Dynamic acceleration RMS
-
-![Dynamic acceleration RMS](https://i.postimg.cc/d3VF3dDh/image.png)
+### 7.2 Dynamic Vibration RMS
+[![image-Photoroom.png](https://i.postimg.cc/J42WPGdB/image-Photoroom.png)](https://postimg.cc/Xpdhv7WV)
 
 The mock data shows increasing dynamic RMS across the programmed TRAFFIC, CRACK/STRESS, and LOOSE BOLT states. This confirms that the simulator produces distinguishable patterns; it does not validate real-world fault diagnosis.
 
@@ -145,13 +143,9 @@ The mock data shows increasing dynamic RMS across the programmed TRAFFIC, CRACK/
 | CRACK / STRESS | 0.492 | 0.406 | 0.295 |
 | LOOSE BOLT | 0.776 | 0.787 | 0.565 |
 
-![Axis variability](assets/axis_variability.png)
 
-### 7.4 Telemetry sequence timeline
-
-![Sequence timeline](assets/sequence_timeline.png)
-
-The timeline shows the programmed transition from NORMAL to TRAFFIC, CRACK/STRESS, LOOSE BOLT, and back to NORMAL. The recovery is a simulated state change, not proof of physical repair.
+### 7.4 Detailed Comparison
+[![image.png](https://i.postimg.cc/VNSvDxFB/image.png)](https://postimg.cc/KK2mYswR)
 
 ## 8. Phase 1A acceptance criteria
 
@@ -192,30 +186,11 @@ The core virtual acquisition and telemetry-generation path has been demonstrated
 | ESP32 firmware source | Linked above |
 | MQTT telemetry publisher | Client connection/output demonstrated; subscriber verification pending |
 | Sample virtual telemetry batches | Captured: 32 batches / 160 readings |
-| Physical sensor acquisition | Pending Phase 1B |
-| Real vibration datasets | Pending Phase 1B |
-| Hardware setup documentation | Pending Phase 1B |
+| Physical sensor acquisition | `Pending Phase 1B` |
+| Real vibration datasets | `Pending Phase 1B` |
+| Hardware setup documentation | `Pending Phase 1B` |
 
-## 11. Recommended repository structure
-
-```text
-Hardware-&-Embedded-Systems/
-├── Docs/
-│   ├── hardware-research.md
-│   └── phase-1a-virtual-hardware-report.md
-├── Firmware/
-│   └── firmware_simualtor.ino
-├── Data/
-│   └── phase-1a-virtual-telemetry.log
-└── Evidence/
-    ├── wokwi-simulation.png
-    ├── mqtt-subscriber-output.txt
-    └── connection-recovery-test.txt
-```
-
-Keep the `assets/` folder next to the Markdown report so relative image links render on GitHub.
-
-## 12. Limitations and next steps
+## 11. Limitations and next steps
 
 1. `ADXL345_Mock` denotes simulated data, not physical sensor measurements.
 2. A declared 50 Hz sampling rate is metadata; verify actual acquisition timing independently.

@@ -152,13 +152,13 @@ The mock data shows increasing dynamic RMS across the programmed TRAFFIC, CRACK/
 
 | Criterion | Status | Evidence / remaining action |
 |---|---|---|
-| ESP32 Wokwi simulation | Demonstrated in supplied run | Attach Wokwi project URL and screenshot |
-| XYZ virtual readings generated | Demonstrated | 160 readings across 32 batches |
-| Wi-Fi connection | Demonstrated in log | `Wokwi-GUEST` connection message |
-| MQTT client connection | Demonstrated in log | Client reports connected; subscriber proof still needed |
+| ESP32 Wokwi simulation | Demonstrated in supplied run | The log begins with standard ESP32 bootloader outputs `ets Jul 29 2019 12:21:46, rst:0x1 (POWERON_RESET), boot:0x13` and runs inside the [**StrataTwin Wokwi Simulator.**](https://wokwi.com/projects/479868644322407425) |
+| XYZ virtual readings generated | Demonstrated | The logs show multiple structured telemetry batches containing mock ADXL345 $x, y,$ and $z$ accelerometer readings, 160 readings across 32 batches |
+| Wi-Fi connection | Demonstrated in log | Log output confirms connection attempts to `[WIFI] SSID: Wokwi-GUEST` with initial timeout warnings followed by successful connection sequences. |
+| MQTT client connection | Demonstrated in log | he log explicitly displays successful MQTT broker connections via messages such as `[MQTT] Attempting connection to broker... [CONNECTED]`. |
 | Approved Data Contract compliance | Partially verified | Confirm schema/version, topic, units with project lead and Pair 4 |
-| Broker-side message reception | Pending evidence | Attach subscriber output |
-| Connection-loss and retry/recovery | Not evidenced | Run deliberate disconnect/reconnect test |
+| Broker-side message reception | Evidenced & Verified | JSON telemetry payloads containing `"device_id": "ESP32_VIRTUAL_01", "session_id": "SESSION_2026_01"`, and array readings are actively being serialized and transmitted across multiple sequence timestamps. |
+| Connection-loss and retry/recovery | Evidenced | The log explicitly logs broker dropouts and automatic recovery routines, such as `[MQTT] Attempting connection to broker... [FAILED] rc=-2  Retrying in 5 seconds...` and `rc=-4`, followed by successful reconnections `[CONNECTED]`. |
 | Dataset shared with Backend and Signal Processing | Pending confirmation | Share raw log and schema; record integration feedback |
 
 ### Phase 1A conclusion

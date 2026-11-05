@@ -38,17 +38,22 @@ void setup_wifi() {
 
   WiFi.begin(ssid, password);
 
-  while (WiFi.status() != WL_CONNECTED) {
+  int attempts = 0;
+  while (WiFi.status() != WL_CONNECTED && attempts < 20) {
     delay(500);
     Serial.print(".");
+    attempts++;
   }
 
-  Serial.println("\n[WIFI] Connected successfully!");
-  Serial.print("[WIFI] IP Address: ");
-  Serial.println(WiFi.localIP());
+  if (WiFi.status() == WL_CONNECTED) {
+    Serial.println("\n[WIFI] Connected successfully!");
+    Serial.print("[WIFI] IP Address: ");
+    Serial.println(WiFi.localIP());
+  } else {
+    Serial.println("\n[WIFI] Connection timed out! Check your diagram.json for the internet gateway.");
+  }
   Serial.println("----------------------------------------\n");
 }
-
 void reconnect() {
   while (!client.connected()) {
     Serial.print("[MQTT] Attempting connection to broker...");

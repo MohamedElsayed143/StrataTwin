@@ -308,3 +308,7 @@ shift the spectrum differently from healthy and from one another).
 
 See [`simulation/docs/assumptions-and-limitations.md`](simulation/docs/assumptions-and-limitations.md)
 for the full list.
+
+---
+
+Authored by [3bdelrahmanashraf](https://github.com/3bdelrahmanashraf)

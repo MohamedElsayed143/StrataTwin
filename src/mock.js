@@ -15,15 +15,15 @@ function sensors(id) {
     let status='online', why='';
     if (id==='PHY-003' && k==='S4') { status='offline'; why='No heartbeat from device'; }
     if (id==='PHY-003' && k==='S2') { status='fault'; why='Flat-line signal'; }
-    return { id:k, position:POS[k], status, statusDetail:why, sampleRateHz:200,
+    return { id:k, position:POS[k], status, statusDetail:why, sampleRateHz:200, sampleRateKind:'target',
       lastSeen: status==='offline' ? '2026-11-06T10:07:12Z' : sOf(id).started, region:null, regionEvidence:false };
   });
 }
 function vib(id, sid) {
   const st = sensors(id).find((s) => s.id === sid);
-  if (!st || st.status !== 'online') return { sensorId:sid, sampleRateHz:200, unit:'m/s²', samples:null };
+  if (!st || st.status !== 'online') return { sensorId:sid, sampleRateHz:200, effectiveSamplingRateHz:null, sampleRateKind:'target', unit:'m/s²', samples:null };
   const s=sOf(id), f=FREQ[s.condition][s.source], k=+sid.slice(1), r=rng(k*97+id.length*13+(s.condition[0]==='h'?1:7)), A=.6+.08*k;
-  return { sensorId:sid, sampleRateHz:200, unit:'m/s²', samples:Array.from({length:256},(_,n)=>{
+  return { sensorId:sid, sampleRateHz:200, effectiveSamplingRateHz:null, sampleRateKind:'target', unit:'m/s²', samples:Array.from({length:256},(_,n)=>{
     const t=n/200; return A*Math.sin(2*Math.PI*f*t+k)+.25*A*Math.sin(2*Math.PI*2.7*f*t)+(r()-.5)*.3*A; }) };
 }
 function analysis(id) {

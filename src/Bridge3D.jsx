@@ -46,8 +46,14 @@ const COLOR = { online: '#1fae98', fault: '#a855d6', offline: '#a855d6' };
 
 function Sensor({ s, selected, onSelect }) {
   const off = s.status === 'offline';
+  const position = Array.isArray(s.position)
+    && s.position.length === 3
+    && s.position.every((value) => typeof value === 'number' && Number.isFinite(value))
+    ? s.position
+    : null;
+  if (!position) return null;
   return (
-    <group position={s.position} onClick={(e) => { e.stopPropagation(); onSelect(s.id); }}>
+    <group position={position} onClick={(e) => { e.stopPropagation(); onSelect(s.id); }}>
       <mesh scale={selected ? 1.35 : 1}><sphereGeometry args={[0.24, 20, 16]} />
         <meshStandardMaterial color={COLOR[s.status] || '#888'} transparent={off} opacity={off ? 0.35 : 1} /></mesh>
       {s.status !== 'online' && <mesh rotation={[Math.PI / 2, 0, 0]}><torusGeometry args={[0.4, 0.04, 8, 28]} /><meshBasicMaterial color="#a855d6" /></mesh>}

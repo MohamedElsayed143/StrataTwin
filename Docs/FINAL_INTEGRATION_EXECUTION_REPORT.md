@@ -88,3 +88,11 @@ No forced dependency upgrade or major framework upgrade was performed.
 - Signal Processing is callable but has no validated source-matched physical
   baseline.
 - End-to-end live integration is not verified.
+
+## Final delivery state
+
+- Final `develop` HEAD: `b2136a7db71c5dee5d797e83dec5bad9b6a3a4d5`
+- Working tree: clean
+- No push was performed.
+- No source branch was deleted.
+- `main` was not modified.

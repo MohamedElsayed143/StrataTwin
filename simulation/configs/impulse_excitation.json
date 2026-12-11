@@ -1,0 +1,9 @@
+{
+  "excitation": {
+    "kind": "impulse",
+    "node": "midspan",
+    "amplitude": 5.0,
+    "impulse_width_s": 0.005,
+    "warmup_s": 0.0
+  }
+}

@@ -20,6 +20,9 @@ evidence-dependent.
 - `simulation/` - reduced-order bridge simulation and synthetic datasets.
 - `Docs/` - architecture, contracts, reports, and workstream documentation.
 
+Simulation data is synthetic and must not be presented as physical
+ADXL345 measurements or validated physical damage evidence.
+
 ## Frontend setup
 
 ```bash
@@ -32,6 +35,15 @@ npm run dev
 Set `VITE_API_BASE` to the deployment/backend base URL and leave
 `VITE_USE_MOCK=false` for live operation.
 
+## Simulation setup
+
+```bash
+cd simulation
+python -m venv .venv
+.\\.venv\\Scripts\\python.exe -m pip install -r requirements-dev.txt
+.\\.venv\\Scripts\\python.exe -m pytest -q
+```
+
 ## Verification
 
 ```bash
@@ -41,4 +53,4 @@ python -m pytest -q backend/tests
 cd signal_processing && python -m pytest -q
 ```
 
-Hardware and simulation setup are documented in their component folders.
+Hardware and simulation setup details are in their component folders.

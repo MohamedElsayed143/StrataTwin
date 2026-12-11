@@ -17,6 +17,15 @@ def test_current_hardware_payload_is_accepted():
             "timestamp": 6936,
             "sampling_rate_hz": 50,
             "bridge_state": "HEALTHY",
+            "source": "simulation",
+            "boot_id": "boot-123",
+            "clock_model": "esp32_boot_relative",
+            "batch_publish_interval_ms": 2000,
+            "dropped_samples": 0,
+            "units": "simulation_units",
+            "axis_orientation": "virtual_model_xyz",
+            "effective_sampling_rate_hz": 50,
+            "sample_timestamps_us": [i * 20000 for i in range(5)],
             "readings": [{"x": 0.02, "y": -0.01, "z": 1.01}] * 5,
         }
     ).encode()
@@ -25,6 +34,9 @@ def test_current_hardware_payload_is_accepted():
     assert payload.sequence_number == 1
     assert payload.device_timestamp_ms == 6936
     assert len(payload.readings) == 5
+    assert payload.source == "simulation"
+    assert payload.boot_id == "boot-123"
+    assert payload.units == "simulation_units"
 
 
 @pytest.mark.parametrize("raw", [b"\xff", b"{bad json"])

@@ -75,6 +75,7 @@ def test_session_scoped_sensor_and_vibration_contracts(client):
     assert sensor["regionEvidence"] is False
     assert {
         "id", "position", "status", "statusDetail", "sampleRateHz",
+        "effectiveSampleRateHz", "sampleRateKind",
         "lastSeen", "region", "regionEvidence",
     } == sensor.keys()
 
@@ -87,9 +88,11 @@ def test_session_scoped_sensor_and_vibration_contracts(client):
     assert series["samples"] == [0.1, 0.2, 0.0, -0.1, 0.05]
     assert series["sampleRateHz"] == 50
     assert series["axis"] == "x"
-    assert series["unit"] == "unspecified"
+    assert series["unit"] == "unknown"
     assert {
         "sensorId", "samples", "sampleRateHz", "unit", "axis",
+        "source", "axisOrientation", "bootId",
+        "sampleTimestampsUs", "effectiveSamplingRateHz", "droppedSamples",
         "batchId", "receivedAt", "deviceTimestampMs", "sequence",
     } == series.keys()
 
@@ -201,8 +204,10 @@ def test_batch_processing_is_honest_about_current_pipeline_limits(client):
         readings=samples,
     )
     blocked = client.post(f"/api/batches/{large['batchId']}/process")
-    assert blocked.status_code == 503
-    assert "offline CSV runner" in blocked.json()["detail"]
+    assert blocked.status_code == 200
+    blocked_json = blocked.json()
+    assert blocked_json["state"] == "insufficient"
+    assert "baseline" in blocked_json["reason"].lower()
 
 
 def test_processing_boundary_passes_metadata_and_persists_provider_output(

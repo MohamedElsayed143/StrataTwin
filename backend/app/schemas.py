@@ -62,8 +62,16 @@ class VibrationBatchPayload(BaseModel):
         validation_alias=AliasChoices("timestamp", "device_timestamp_ms"),
     )
     sampling_rate_hz: float = Field(gt=0, le=10000)
+    effective_sampling_rate_hz: float | None = Field(default=None, gt=0, le=10000)
     bridge_state: BridgeState
     source: Source | None = None
+    boot_id: str | None = Field(default=None, min_length=1, max_length=128)
+    clock_model: str | None = Field(default=None, min_length=1, max_length=128)
+    batch_publish_interval_ms: StrictInt | None = Field(default=None, ge=0, le=4294967295)
+    dropped_samples: StrictInt | None = Field(default=None, ge=0, le=4294967295)
+    units: str | None = Field(default=None, min_length=1, max_length=64)
+    axis_orientation: str | None = Field(default=None, min_length=1, max_length=128)
+    sample_timestamps_us: list[StrictInt] | None = None
     sample_count: StrictInt | None = Field(default=None, gt=0)
     readings: list[AxisReading] = Field(min_length=1, max_length=4096)
 
@@ -83,6 +91,33 @@ class VibrationBatchPayload(BaseModel):
         if not math.isfinite(result) or result <= 0 or result > 10000:
             raise ValueError("sampling_rate_hz must be finite and in (0, 10000]")
         return result
+
+    @field_validator("effective_sampling_rate_hz", mode="before")
+    @classmethod
+    def finite_effective_sampling_rate(cls, value):
+        if value is None:
+            return value
+        if isinstance(value, bool) or not isinstance(value, (int, float)):
+            raise ValueError("effective_sampling_rate_hz must be numeric")
+        result = float(value)
+        if not math.isfinite(result) or result <= 0 or result > 10000:
+            raise ValueError("effective_sampling_rate_hz must be finite and in (0, 10000]")
+        return result
+
+    @model_validator(mode="after")
+    def validate_metadata_arrays(self):
+        timestamps = self.sample_timestamps_us
+        if timestamps is not None:
+            if len(timestamps) != len(self.readings):
+                raise ValueError("sample_timestamps_us length must equal readings length")
+            if any(timestamp < 0 for timestamp in timestamps):
+                raise ValueError("sample_timestamps_us values must be non-negative")
+            if any(
+                current < previous
+                for previous, current in zip(timestamps, timestamps[1:])
+            ):
+                raise ValueError("sample_timestamps_us must be in nondecreasing order")
+        return self
 
     @model_validator(mode="after")
     def sample_count_matches_payload(self):
@@ -127,6 +162,8 @@ class SensorResponse(BaseModel):
     status: Literal["online", "offline"]
     statusDetail: str | None
     sampleRateHz: float | None
+    effectiveSampleRateHz: float | None = None
+    sampleRateKind: Literal["target", "measured", "unknown"] = "unknown"
     lastSeen: datetime | None
     region: dict | None
     regionEvidence: bool
@@ -139,6 +176,12 @@ class VibrationSeriesResponse(BaseModel):
     unit: str
     axis: str
     samples: list[float]
+    source: Source
+    axisOrientation: str | None = None
+    bootId: str | None = None
+    sampleTimestampsUs: list[int] | None = None
+    effectiveSamplingRateHz: float | None = None
+    droppedSamples: int | None = None
     receivedAt: datetime
     deviceTimestampMs: int
     sequence: int
@@ -180,6 +223,14 @@ class BatchResponse(BaseModel):
     sequence: int
     deviceTimestampMs: int
     samplingRateHz: float
+    effectiveSamplingRateHz: float | None = None
+    bootId: str | None = None
+    clockModel: str | None = None
+    batchPublishIntervalMs: int | None = None
+    droppedSamples: int | None = None
+    units: str | None = None
+    axisOrientation: str | None = None
+    sampleTimestampsUs: list[int] | None = None
     sampleCount: int
     readings: list[AxisReading]
     bridgeState: BridgeState

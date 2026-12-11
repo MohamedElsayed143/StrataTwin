@@ -5,6 +5,10 @@ from sqlalchemy.exc import IntegrityError
 from app.core.config import Settings
 from app.schemas import VibrationBatchPayload
 from app.services.telemetry import TelemetryContractError, ingest_batch, resolve_source
+from app.services.signal_processing import (
+    build_processing_input,
+    CurrentSignalPipelineAdapter,
+)
 from models.entities import VibrationBatch
 
 
@@ -17,6 +21,14 @@ def valid_payload(**overrides):
         "timestamp": 12345,
         "sampling_rate_hz": 50,
         "bridge_state": "HEALTHY",
+        "boot_id": "boot-001",
+        "clock_model": "esp32_boot_relative",
+        "batch_publish_interval_ms": 2000,
+        "dropped_samples": 0,
+        "units": "simulation_units",
+        "axis_orientation": "virtual_model_xyz",
+        "effective_sampling_rate_hz": 50,
+        "sample_timestamps_us": [i * 20000 for i in range(5)],
         "readings": [
             {"x": 0.1, "y": -0.2, "z": 1.0},
             {"x": 0.2, "y": -0.1, "z": 1.1},
@@ -39,6 +51,12 @@ def test_valid_hardware_batch_and_implicit_virtual_source():
     assert result == "simulation"
     assert payload.sample_count is None
     assert len(payload.readings) == 5
+    assert payload.boot_id == "boot-001"
+    assert payload.units == "simulation_units"
+    assert payload.axis_orientation == "virtual_model_xyz"
+    assert payload.effective_sampling_rate_hz == 50
+    assert payload.dropped_samples == 0
+    assert payload.sample_timestamps_us == [0, 20000, 40000, 60000, 80000]
 
 
 @pytest.mark.parametrize(
@@ -58,6 +76,9 @@ def test_valid_hardware_batch_and_implicit_virtual_source():
         valid_payload(timestamp=4294967296),
         valid_payload(readings=[{"x": float("nan"), "y": 0, "z": 0}]),
         valid_payload(readings=[{"x": True, "y": 0, "z": 0}]),
+        valid_payload(sample_timestamps_us=[0, 1]),
+        valid_payload(sample_timestamps_us=[0, 100, 50, 150, 200]),
+        valid_payload(missed_samples=1),
     ],
 )
 def test_invalid_batch_contracts_are_rejected(payload):
@@ -89,6 +110,12 @@ def test_physical_batch_requires_and_preserves_explicit_source(db_session):
 
     assert result.batch.source == "physical"
     assert result.batch.session.source == "physical"
+    assert result.batch.boot_id == "boot-001"
+    assert result.batch.units == "simulation_units"
+    assert result.batch.axis_orientation == "virtual_model_xyz"
+    assert result.batch.effective_sampling_rate_hz == 50
+    assert result.batch.dropped_samples == 0
+    assert result.batch.sample_timestamps_us == [0, 20000, 40000, 60000, 80000]
 
 
 def test_duplicate_is_idempotent_and_sequence_gap_is_persisted(db_session):
@@ -128,7 +155,7 @@ def test_sequence_reset_is_not_mistaken_for_duplicate(db_session):
     reset = VibrationBatchPayload.model_validate(
         valid_payload(sequence=1, timestamp=1000, readings=[
             {"x": 0.4, "y": 0.1, "z": 1.0},
-        ])
+        ], sample_timestamps_us=[1000])
     )
 
     ingest_batch(db_session, first, settings)
@@ -152,6 +179,27 @@ def test_batch_must_reference_existing_matching_entities(db_session):
     )
     with pytest.raises(TelemetryContractError, match="different device"):
         ingest_batch(db_session, mismatched_device, settings)
+
+
+def test_processing_adapter_preserves_metadata_and_does_not_claim_baseline(db_session):
+    settings = Settings(DATABASE_URL="sqlite+pysqlite://")
+    payload = VibrationBatchPayload.model_validate(valid_payload())
+    result = ingest_batch(db_session, payload, settings)
+
+    processing_input = build_processing_input(result.batch, "x")
+
+    assert processing_input.batch_id == result.batch.batch_id
+    assert processing_input.source == "simulation"
+    assert processing_input.unit == "simulation_units"
+    assert processing_input.axis_orientation == "virtual_model_xyz"
+    assert processing_input.boot_id == "boot-001"
+    assert processing_input.effective_sampling_rate_hz == 50
+    assert processing_input.dropped_samples == 0
+
+    adapter_output = CurrentSignalPipelineAdapter().analyze(processing_input)
+    assert adapter_output.analysis.state == "insufficient"
+    assert "baseline" in adapter_output.analysis.reason.lower()
+    assert adapter_output.alert_required is False
 
 
 def test_database_foreign_keys_reject_unknown_batch_parents(db_session):

@@ -14,7 +14,7 @@ generated PNGs/GIFs, datasets and Pair 2 globs stay valid.
 
 > **This is synthetic data.** It comes from a reduced-order mathematical model.
 > It is **not** a physical measurement and **not** a validated finite-element
-> analysis. See [`simulation/docs/assumptions-and-limitations.md`](simulation/docs/assumptions-and-limitations.md).
+> analysis. See [`docs/assumptions-and-limitations.md`](docs/assumptions-and-limitations.md).
 > Damage types are stiffness proxies only — they cannot be distinguished from a
 > real crack, loose bolt or hole from a signal alone.
 
@@ -24,7 +24,7 @@ generated PNGs/GIFs, datasets and Pair 2 globs stay valid.
 
 <div style="text-align: center">
 
-![Truss side elevation — healthy vs changed-stiffness bridge with damaged deck elements highlighted.](simulation/docs/figures/bridge-geometry.png)
+![Truss side elevation — healthy vs changed-stiffness bridge with damaged deck elements highlighted.](docs/figures/bridge-geometry.png)
 
 </div>
 
@@ -36,7 +36,7 @@ generated PNGs/GIFs, datasets and Pair 2 globs stay valid.
 
 | `crack` (bay 4, −20 %) | `loose_bolt` (bays 3–4, −15 %) |
 |---|---|
-| ![Crack proxy — damaged deck elements in red.](simulation/docs/figures/crack/bridge-geometry.png) | ![Loose-bolt proxy — damaged deck elements in red.](simulation/docs/figures/loose_bolt/bridge-geometry.png) |
+| ![Crack proxy — damaged deck elements in red.](docs/figures/crack/bridge-geometry.png) | ![Loose-bolt proxy — damaged deck elements in red.](docs/figures/loose_bolt/bridge-geometry.png) |
 
 </div>
 
@@ -136,7 +136,7 @@ python -m venv .venv
 `generate` and `verify` accept `--load-cases no_traffic normal_traffic` to work
 on a subset. `visualize` accepts `--load-case` to select which traffic case
 drives the animation and `--damage-type` to select `changed_stiffness`, `crack`,
-`loose_bolt` or `hole`. Figures are **not** regenerated into `simulation/docs/figures/`
+`loose_bolt` or `hole`. Figures are **not** regenerated into `docs/figures/`
 unless you point `--out-dir` there, so the checked-in PNGs/GIF stay unchanged.
 
 ---
@@ -164,7 +164,7 @@ Two effects are deliberately separated:
 
 <div style="text-align: center">
 
-![First four mode shapes — healthy solid vs changed dashed — with per-mode frequency shift and MAC table.](simulation/docs/figures/mode-shapes.png)
+![First four mode shapes — healthy solid vs changed dashed — with per-mode frequency shift and MAC table.](docs/figures/mode-shapes.png)
 
 </div>
 
@@ -174,7 +174,7 @@ Two effects are deliberately separated:
 
 <div style="text-align: center">
 
-![Simulated waveform and amplitude spectrum per traffic load case — healthy vs changed stiffness.](simulation/docs/figures/response-comparison.png)
+![Simulated waveform and amplitude spectrum per traffic load case — healthy vs changed stiffness.](docs/figures/response-comparison.png)
 
 </div>
 
@@ -184,11 +184,11 @@ Two effects are deliberately separated:
 
 <div style="text-align: center">
 
-![Slow-motion first-mode comparison of healthy vs changed-stiffness bridge.](simulation/docs/figures/bridge-animation.gif)
+![Slow-motion first-mode comparison of healthy vs changed-stiffness bridge.](docs/figures/bridge-animation.gif)
 
 </div>
 
-`visualize` writes four files to `simulation/docs/figures/`:
+`visualize` writes four files to `docs/figures/`:
 
 | File | What it shows |
 |---|---|
@@ -306,5 +306,5 @@ shift the spectrum differently from healthy and from one another).
   to physical damage.
 - One damage type per dataset; generate separate directories for several types.
 
-See [`simulation/docs/assumptions-and-limitations.md`](simulation/docs/assumptions-and-limitations.md)
+See [`docs/assumptions-and-limitations.md`](docs/assumptions-and-limitations.md)
 for the full list.

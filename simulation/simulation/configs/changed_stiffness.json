@@ -1,0 +1,6 @@
+{
+  "damage": {
+    "damaged_bays": [2, 3, 4, 5],
+    "stiffness_reduction": 0.5
+  }
+}

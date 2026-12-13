@@ -1,0 +1,696 @@
+{
+  "schema_version": "phase1a-1.1",
+  "generated_at_utc": "2026-12-02T13:51:44.336555+00:00",
+  "data_type": "SIMULATION",
+  "note": "Synthetic reduced-order simulation data. NOT physical measurements and NOT a validated finite-element analysis.",
+  "load_cases": [
+    "no_traffic",
+    "normal_traffic",
+    "heavy_traffic"
+  ],
+  "config": {
+    "model": {
+      "span_m": 1.0,
+      "n_bays": 8,
+      "deck_mass_kg": 2.0,
+      "target_first_frequency_hz": 10.0,
+      "damping_ratio": 0.02,
+      "n_modes": 5,
+      "support_condition": "simply-supported"
+    },
+    "damage": {
+      "damaged_bays": [
+        3,
+        4
+      ],
+      "stiffness_reduction": 0.35
+    },
+    "excitation": {
+      "kind": "band_limited_random",
+      "node": "midspan",
+      "band_hz": [
+        0.5,
+        30.0
+      ],
+      "amplitude": 1.0,
+      "harmonic_frequency_hz": 10.0,
+      "impulse_width_s": 0.005,
+      "warmup_s": 1.0
+    },
+    "acquisition": {
+      "sampling_rate_hz": 500.0,
+      "duration_s": 10.0,
+      "unit": "m/s^2",
+      "primary_axis": "x",
+      "cross_axis_ratio_y": 0.15,
+      "cross_axis_ratio_z": 0.1,
+      "sensor_node": "midspan",
+      "target_rms_acceleration": 0.5
+    },
+    "noise": {
+      "rms": 0.01
+    },
+    "dataset": {
+      "trials": 5,
+      "seed": 100,
+      "batch_samples": 500,
+      "device_id": "SIM_PY_01",
+      "sensor_id": "ADXL345_Sim",
+      "session_prefix": "SIM"
+    },
+    "load_cases": [
+      {
+        "name": "no_traffic",
+        "description": "Ambient excitation only (wind and micro-tremor). Low amplitude, no added traffic mass.",
+        "added_mass_ratio": 0.0,
+        "target_rms_acceleration": 0.05,
+        "band_hz": [
+          0.5,
+          20.0
+        ]
+      },
+      {
+        "name": "normal_traffic",
+        "description": "Light, intermittent vehicle traffic: moderate excitation and a small moving mass.",
+        "added_mass_ratio": 0.05,
+        "target_rms_acceleration": 0.5,
+        "band_hz": [
+          0.5,
+          30.0
+        ]
+      },
+      {
+        "name": "heavy_traffic",
+        "description": "Dense or heavy vehicle traffic: larger excitation and a larger added mass.",
+        "added_mass_ratio": 0.15,
+        "target_rms_acceleration": 1.5,
+        "band_hz": [
+          0.5,
+          30.0
+        ]
+      }
+    ]
+  },
+  "files": [
+    {
+      "condition": "healthy",
+      "load_case": "no_traffic",
+      "trial": 1,
+      "seed": 1100,
+      "sample_count": 5000,
+      "sampling_rate_hz": 500.0,
+      "target_rms_acceleration": 0.05,
+      "added_mass_ratio": 0.0,
+      "natural_frequencies_hz": [
+        10.0,
+        40.009729,
+        90.11431,
+        160.628862,
+        252.313576
+      ],
+      "bridge_state": "HEALTHY",
+      "csv": "csv/no_traffic/healthy_trial_1.csv",
+      "batches": "batches/no_traffic/healthy_trial_1.jsonl"
+    },
+    {
+      "condition": "healthy",
+      "load_case": "no_traffic",
+      "trial": 2,
+      "seed": 2100,
+      "sample_count": 5000,
+      "sampling_rate_hz": 500.0,
+      "target_rms_acceleration": 0.05,
+      "added_mass_ratio": 0.0,
+      "natural_frequencies_hz": [
+        10.0,
+        40.009729,
+        90.11431,
+        160.628862,
+        252.313576
+      ],
+      "bridge_state": "HEALTHY",
+      "csv": "csv/no_traffic/healthy_trial_2.csv",
+      "batches": "batches/no_traffic/healthy_trial_2.jsonl"
+    },
+    {
+      "condition": "healthy",
+      "load_case": "no_traffic",
+      "trial": 3,
+      "seed": 3100,
+      "sample_count": 5000,
+      "sampling_rate_hz": 500.0,
+      "target_rms_acceleration": 0.05,
+      "added_mass_ratio": 0.0,
+      "natural_frequencies_hz": [
+        10.0,
+        40.009729,
+        90.11431,
+        160.628862,
+        252.313576
+      ],
+      "bridge_state": "HEALTHY",
+      "csv": "csv/no_traffic/healthy_trial_3.csv",
+      "batches": "batches/no_traffic/healthy_trial_3.jsonl"
+    },
+    {
+      "condition": "healthy",
+      "load_case": "no_traffic",
+      "trial": 4,
+      "seed": 4100,
+      "sample_count": 5000,
+      "sampling_rate_hz": 500.0,
+      "target_rms_acceleration": 0.05,
+      "added_mass_ratio": 0.0,
+      "natural_frequencies_hz": [
+        10.0,
+        40.009729,
+        90.11431,
+        160.628862,
+        252.313576
+      ],
+      "bridge_state": "HEALTHY",
+      "csv": "csv/no_traffic/healthy_trial_4.csv",
+      "batches": "batches/no_traffic/healthy_trial_4.jsonl"
+    },
+    {
+      "condition": "healthy",
+      "load_case": "no_traffic",
+      "trial": 5,
+      "seed": 5100,
+      "sample_count": 5000,
+      "sampling_rate_hz": 500.0,
+      "target_rms_acceleration": 0.05,
+      "added_mass_ratio": 0.0,
+      "natural_frequencies_hz": [
+        10.0,
+        40.009729,
+        90.11431,
+        160.628862,
+        252.313576
+      ],
+      "bridge_state": "HEALTHY",
+      "csv": "csv/no_traffic/healthy_trial_5.csv",
+      "batches": "batches/no_traffic/healthy_trial_5.jsonl"
+    },
+    {
+      "condition": "healthy",
+      "load_case": "normal_traffic",
+      "trial": 1,
+      "seed": 51100,
+      "sample_count": 5000,
+      "sampling_rate_hz": 500.0,
+      "target_rms_acceleration": 0.5,
+      "added_mass_ratio": 0.05,
+      "natural_frequencies_hz": [
+        9.759001,
+        39.045497,
+        87.942562,
+        156.757719,
+        246.232837
+      ],
+      "bridge_state": "NORMAL_LOAD",
+      "csv": "csv/normal_traffic/healthy_trial_1.csv",
+      "batches": "batches/normal_traffic/healthy_trial_1.jsonl"
+    },
+    {
+      "condition": "healthy",
+      "load_case": "normal_traffic",
+      "trial": 2,
+      "seed": 52100,
+      "sample_count": 5000,
+      "sampling_rate_hz": 500.0,
+      "target_rms_acceleration": 0.5,
+      "added_mass_ratio": 0.05,
+      "natural_frequencies_hz": [
+        9.759001,
+        39.045497,
+        87.942562,
+        156.757719,
+        246.232837
+      ],
+      "bridge_state": "NORMAL_LOAD",
+      "csv": "csv/normal_traffic/healthy_trial_2.csv",
+      "batches": "batches/normal_traffic/healthy_trial_2.jsonl"
+    },
+    {
+      "condition": "healthy",
+      "load_case": "normal_traffic",
+      "trial": 3,
+      "seed": 53100,
+      "sample_count": 5000,
+      "sampling_rate_hz": 500.0,
+      "target_rms_acceleration": 0.5,
+      "added_mass_ratio": 0.05,
+      "natural_frequencies_hz": [
+        9.759001,
+        39.045497,
+        87.942562,
+        156.757719,
+        246.232837
+      ],
+      "bridge_state": "NORMAL_LOAD",
+      "csv": "csv/normal_traffic/healthy_trial_3.csv",
+      "batches": "batches/normal_traffic/healthy_trial_3.jsonl"
+    },
+    {
+      "condition": "healthy",
+      "load_case": "normal_traffic",
+      "trial": 4,
+      "seed": 54100,
+      "sample_count": 5000,
+      "sampling_rate_hz": 500.0,
+      "target_rms_acceleration": 0.5,
+      "added_mass_ratio": 0.05,
+      "natural_frequencies_hz": [
+        9.759001,
+        39.045497,
+        87.942562,
+        156.757719,
+        246.232837
+      ],
+      "bridge_state": "NORMAL_LOAD",
+      "csv": "csv/normal_traffic/healthy_trial_4.csv",
+      "batches": "batches/normal_traffic/healthy_trial_4.jsonl"
+    },
+    {
+      "condition": "healthy",
+      "load_case": "normal_traffic",
+      "trial": 5,
+      "seed": 55100,
+      "sample_count": 5000,
+      "sampling_rate_hz": 500.0,
+      "target_rms_acceleration": 0.5,
+      "added_mass_ratio": 0.05,
+      "natural_frequencies_hz": [
+        9.759001,
+        39.045497,
+        87.942562,
+        156.757719,
+        246.232837
+      ],
+      "bridge_state": "NORMAL_LOAD",
+      "csv": "csv/normal_traffic/healthy_trial_5.csv",
+      "batches": "batches/normal_traffic/healthy_trial_5.jsonl"
+    },
+    {
+      "condition": "healthy",
+      "load_case": "heavy_traffic",
+      "trial": 1,
+      "seed": 101100,
+      "sample_count": 5000,
+      "sampling_rate_hz": 500.0,
+      "target_rms_acceleration": 1.5,
+      "added_mass_ratio": 0.15,
+      "natural_frequencies_hz": [
+        9.325048,
+        37.309264,
+        84.032028,
+        149.787186,
+        235.283623
+      ],
+      "bridge_state": "NORMAL_LOAD",
+      "csv": "csv/heavy_traffic/healthy_trial_1.csv",
+      "batches": "batches/heavy_traffic/healthy_trial_1.jsonl"
+    },
+    {
+      "condition": "healthy",
+      "load_case": "heavy_traffic",
+      "trial": 2,
+      "seed": 102100,
+      "sample_count": 5000,
+      "sampling_rate_hz": 500.0,
+      "target_rms_acceleration": 1.5,
+      "added_mass_ratio": 0.15,
+      "natural_frequencies_hz": [
+        9.325048,
+        37.309264,
+        84.032028,
+        149.787186,
+        235.283623
+      ],
+      "bridge_state": "NORMAL_LOAD",
+      "csv": "csv/heavy_traffic/healthy_trial_2.csv",
+      "batches": "batches/heavy_traffic/healthy_trial_2.jsonl"
+    },
+    {
+      "condition": "healthy",
+      "load_case": "heavy_traffic",
+      "trial": 3,
+      "seed": 103100,
+      "sample_count": 5000,
+      "sampling_rate_hz": 500.0,
+      "target_rms_acceleration": 1.5,
+      "added_mass_ratio": 0.15,
+      "natural_frequencies_hz": [
+        9.325048,
+        37.309264,
+        84.032028,
+        149.787186,
+        235.283623
+      ],
+      "bridge_state": "NORMAL_LOAD",
+      "csv": "csv/heavy_traffic/healthy_trial_3.csv",
+      "batches": "batches/heavy_traffic/healthy_trial_3.jsonl"
+    },
+    {
+      "condition": "healthy",
+      "load_case": "heavy_traffic",
+      "trial": 4,
+      "seed": 104100,
+      "sample_count": 5000,
+      "sampling_rate_hz": 500.0,
+      "target_rms_acceleration": 1.5,
+      "added_mass_ratio": 0.15,
+      "natural_frequencies_hz": [
+        9.325048,
+        37.309264,
+        84.032028,
+        149.787186,
+        235.283623
+      ],
+      "bridge_state": "NORMAL_LOAD",
+      "csv": "csv/heavy_traffic/healthy_trial_4.csv",
+      "batches": "batches/heavy_traffic/healthy_trial_4.jsonl"
+    },
+    {
+      "condition": "healthy",
+      "load_case": "heavy_traffic",
+      "trial": 5,
+      "seed": 105100,
+      "sample_count": 5000,
+      "sampling_rate_hz": 500.0,
+      "target_rms_acceleration": 1.5,
+      "added_mass_ratio": 0.15,
+      "natural_frequencies_hz": [
+        9.325048,
+        37.309264,
+        84.032028,
+        149.787186,
+        235.283623
+      ],
+      "bridge_state": "NORMAL_LOAD",
+      "csv": "csv/heavy_traffic/healthy_trial_5.csv",
+      "batches": "batches/heavy_traffic/healthy_trial_5.jsonl"
+    },
+    {
+      "condition": "changed_stiffness",
+      "load_case": "no_traffic",
+      "trial": 1,
+      "seed": 501100,
+      "sample_count": 5000,
+      "sampling_rate_hz": 500.0,
+      "target_rms_acceleration": 0.05,
+      "added_mass_ratio": 0.0,
+      "natural_frequencies_hz": [
+        8.921966,
+        39.055862,
+        84.332238,
+        150.926137,
+        241.559837
+      ],
+      "bridge_state": "WARNING_STRESS",
+      "csv": "csv/no_traffic/changed_stiffness_trial_1.csv",
+      "batches": "batches/no_traffic/changed_stiffness_trial_1.jsonl"
+    },
+    {
+      "condition": "changed_stiffness",
+      "load_case": "no_traffic",
+      "trial": 2,
+      "seed": 502100,
+      "sample_count": 5000,
+      "sampling_rate_hz": 500.0,
+      "target_rms_acceleration": 0.05,
+      "added_mass_ratio": 0.0,
+      "natural_frequencies_hz": [
+        8.921966,
+        39.055862,
+        84.332238,
+        150.926137,
+        241.559837
+      ],
+      "bridge_state": "WARNING_STRESS",
+      "csv": "csv/no_traffic/changed_stiffness_trial_2.csv",
+      "batches": "batches/no_traffic/changed_stiffness_trial_2.jsonl"
+    },
+    {
+      "condition": "changed_stiffness",
+      "load_case": "no_traffic",
+      "trial": 3,
+      "seed": 503100,
+      "sample_count": 5000,
+      "sampling_rate_hz": 500.0,
+      "target_rms_acceleration": 0.05,
+      "added_mass_ratio": 0.0,
+      "natural_frequencies_hz": [
+        8.921966,
+        39.055862,
+        84.332238,
+        150.926137,
+        241.559837
+      ],
+      "bridge_state": "WARNING_STRESS",
+      "csv": "csv/no_traffic/changed_stiffness_trial_3.csv",
+      "batches": "batches/no_traffic/changed_stiffness_trial_3.jsonl"
+    },
+    {
+      "condition": "changed_stiffness",
+      "load_case": "no_traffic",
+      "trial": 4,
+      "seed": 504100,
+      "sample_count": 5000,
+      "sampling_rate_hz": 500.0,
+      "target_rms_acceleration": 0.05,
+      "added_mass_ratio": 0.0,
+      "natural_frequencies_hz": [
+        8.921966,
+        39.055862,
+        84.332238,
+        150.926137,
+        241.559837
+      ],
+      "bridge_state": "WARNING_STRESS",
+      "csv": "csv/no_traffic/changed_stiffness_trial_4.csv",
+      "batches": "batches/no_traffic/changed_stiffness_trial_4.jsonl"
+    },
+    {
+      "condition": "changed_stiffness",
+      "load_case": "no_traffic",
+      "trial": 5,
+      "seed": 505100,
+      "sample_count": 5000,
+      "sampling_rate_hz": 500.0,
+      "target_rms_acceleration": 0.05,
+      "added_mass_ratio": 0.0,
+      "natural_frequencies_hz": [
+        8.921966,
+        39.055862,
+        84.332238,
+        150.926137,
+        241.559837
+      ],
+      "bridge_state": "WARNING_STRESS",
+      "csv": "csv/no_traffic/changed_stiffness_trial_5.csv",
+      "batches": "batches/no_traffic/changed_stiffness_trial_5.jsonl"
+    },
+    {
+      "condition": "changed_stiffness",
+      "load_case": "normal_traffic",
+      "trial": 1,
+      "seed": 551100,
+      "sample_count": 5000,
+      "sampling_rate_hz": 500.0,
+      "target_rms_acceleration": 0.5,
+      "added_mass_ratio": 0.05,
+      "natural_frequencies_hz": [
+        8.706947,
+        38.114619,
+        82.299838,
+        147.288828,
+        235.738262
+      ],
+      "bridge_state": "WARNING_STRESS",
+      "csv": "csv/normal_traffic/changed_stiffness_trial_1.csv",
+      "batches": "batches/normal_traffic/changed_stiffness_trial_1.jsonl"
+    },
+    {
+      "condition": "changed_stiffness",
+      "load_case": "normal_traffic",
+      "trial": 2,
+      "seed": 552100,
+      "sample_count": 5000,
+      "sampling_rate_hz": 500.0,
+      "target_rms_acceleration": 0.5,
+      "added_mass_ratio": 0.05,
+      "natural_frequencies_hz": [
+        8.706947,
+        38.114619,
+        82.299838,
+        147.288828,
+        235.738262
+      ],
+      "bridge_state": "WARNING_STRESS",
+      "csv": "csv/normal_traffic/changed_stiffness_trial_2.csv",
+      "batches": "batches/normal_traffic/changed_stiffness_trial_2.jsonl"
+    },
+    {
+      "condition": "changed_stiffness",
+      "load_case": "normal_traffic",
+      "trial": 3,
+      "seed": 553100,
+      "sample_count": 5000,
+      "sampling_rate_hz": 500.0,
+      "target_rms_acceleration": 0.5,
+      "added_mass_ratio": 0.05,
+      "natural_frequencies_hz": [
+        8.706947,
+        38.114619,
+        82.299838,
+        147.288828,
+        235.738262
+      ],
+      "bridge_state": "WARNING_STRESS",
+      "csv": "csv/normal_traffic/changed_stiffness_trial_3.csv",
+      "batches": "batches/normal_traffic/changed_stiffness_trial_3.jsonl"
+    },
+    {
+      "condition": "changed_stiffness",
+      "load_case": "normal_traffic",
+      "trial": 4,
+      "seed": 554100,
+      "sample_count": 5000,
+      "sampling_rate_hz": 500.0,
+      "target_rms_acceleration": 0.5,
+      "added_mass_ratio": 0.05,
+      "natural_frequencies_hz": [
+        8.706947,
+        38.114619,
+        82.299838,
+        147.288828,
+        235.738262
+      ],
+      "bridge_state": "WARNING_STRESS",
+      "csv": "csv/normal_traffic/changed_stiffness_trial_4.csv",
+      "batches": "batches/normal_traffic/changed_stiffness_trial_4.jsonl"
+    },
+    {
+      "condition": "changed_stiffness",
+      "load_case": "normal_traffic",
+      "trial": 5,
+      "seed": 555100,
+      "sample_count": 5000,
+      "sampling_rate_hz": 500.0,
+      "target_rms_acceleration": 0.5,
+      "added_mass_ratio": 0.05,
+      "natural_frequencies_hz": [
+        8.706947,
+        38.114619,
+        82.299838,
+        147.288828,
+        235.738262
+      ],
+      "bridge_state": "WARNING_STRESS",
+      "csv": "csv/normal_traffic/changed_stiffness_trial_5.csv",
+      "batches": "batches/normal_traffic/changed_stiffness_trial_5.jsonl"
+    },
+    {
+      "condition": "changed_stiffness",
+      "load_case": "heavy_traffic",
+      "trial": 1,
+      "seed": 601100,
+      "sample_count": 5000,
+      "sampling_rate_hz": 500.0,
+      "target_rms_acceleration": 1.5,
+      "added_mass_ratio": 0.15,
+      "natural_frequencies_hz": [
+        8.319776,
+        36.419779,
+        78.640218,
+        140.739348,
+        225.255709
+      ],
+      "bridge_state": "CRITICAL_ANOMALY",
+      "csv": "csv/heavy_traffic/changed_stiffness_trial_1.csv",
+      "batches": "batches/heavy_traffic/changed_stiffness_trial_1.jsonl"
+    },
+    {
+      "condition": "changed_stiffness",
+      "load_case": "heavy_traffic",
+      "trial": 2,
+      "seed": 602100,
+      "sample_count": 5000,
+      "sampling_rate_hz": 500.0,
+      "target_rms_acceleration": 1.5,
+      "added_mass_ratio": 0.15,
+      "natural_frequencies_hz": [
+        8.319776,
+        36.419779,
+        78.640218,
+        140.739348,
+        225.255709
+      ],
+      "bridge_state": "CRITICAL_ANOMALY",
+      "csv": "csv/heavy_traffic/changed_stiffness_trial_2.csv",
+      "batches": "batches/heavy_traffic/changed_stiffness_trial_2.jsonl"
+    },
+    {
+      "condition": "changed_stiffness",
+      "load_case": "heavy_traffic",
+      "trial": 3,
+      "seed": 603100,
+      "sample_count": 5000,
+      "sampling_rate_hz": 500.0,
+      "target_rms_acceleration": 1.5,
+      "added_mass_ratio": 0.15,
+      "natural_frequencies_hz": [
+        8.319776,
+        36.419779,
+        78.640218,
+        140.739348,
+        225.255709
+      ],
+      "bridge_state": "CRITICAL_ANOMALY",
+      "csv": "csv/heavy_traffic/changed_stiffness_trial_3.csv",
+      "batches": "batches/heavy_traffic/changed_stiffness_trial_3.jsonl"
+    },
+    {
+      "condition": "changed_stiffness",
+      "load_case": "heavy_traffic",
+      "trial": 4,
+      "seed": 604100,
+      "sample_count": 5000,
+      "sampling_rate_hz": 500.0,
+      "target_rms_acceleration": 1.5,
+      "added_mass_ratio": 0.15,
+      "natural_frequencies_hz": [
+        8.319776,
+        36.419779,
+        78.640218,
+        140.739348,
+        225.255709
+      ],
+      "bridge_state": "CRITICAL_ANOMALY",
+      "csv": "csv/heavy_traffic/changed_stiffness_trial_4.csv",
+      "batches": "batches/heavy_traffic/changed_stiffness_trial_4.jsonl"
+    },
+    {
+      "condition": "changed_stiffness",
+      "load_case": "heavy_traffic",
+      "trial": 5,
+      "seed": 605100,
+      "sample_count": 5000,
+      "sampling_rate_hz": 500.0,
+      "target_rms_acceleration": 1.5,
+      "added_mass_ratio": 0.15,
+      "natural_frequencies_hz": [
+        8.319776,
+        36.419779,
+        78.640218,
+        140.739348,
+        225.255709
+      ],
+      "bridge_state": "CRITICAL_ANOMALY",
+      "csv": "csv/heavy_traffic/changed_stiffness_trial_5.csv",
+      "batches": "batches/heavy_traffic/changed_stiffness_trial_5.jsonl"
+    }
+  ]
+}

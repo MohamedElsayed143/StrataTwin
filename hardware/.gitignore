@@ -1,0 +1,10 @@
+# Local credentials
+**/.env
+Firmware/wifi_config.h
+
+# Generated Python artifacts
+**/__pycache__/
+**/.pytest_cache/
+
+Docs/
+docs/

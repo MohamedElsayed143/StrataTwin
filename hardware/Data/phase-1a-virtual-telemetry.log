@@ -1,0 +1,709 @@
+ets Jul 29 2019 12:21:46
+
+rst:0x1 (POWERON_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:1156
+load:0x40078000,len:11456
+ho 0 tail 12 room 4
+load:0x40080400,len:2972
+entry 0x400805dc
+
+----------------------------------------
+[WIFI] Connecting to network...
+[WIFI] SSID: Wokwi-GUEST
+....................
+[WIFI] Connection timed out! Check your diagram.json for the internet gateway.
+----------------------------------------
+
+[MQTT] Attempting connection to broker... [FAILED] rc=-2 | Retrying in 5 seconds...
+[MQTT] Attempting connection to broker... [CONNECTED]
+----------------------------------------
+
+==================================================
+[TELEMETRY] Seq #1 | State: NORMAL (Normal condition - No external loads)
+--------------------------------------------------
+{
+  "device_id": "ESP32_VIRTUAL_01",
+  "sensor": "ADXL345_Mock",
+  "session_id": "SESSION_2026_01",
+  "sequence": 1,
+  "timestamp": 17053,
+  "sampling_rate_hz": 50,
+  "bridge_state": "HEALTHY",
+  "readings": [
+    {
+      "x": 0.02,
+      "y": 0.01,
+      "z": 1.01
+    },
+    {
+      "x": -0.1,
+      "y": 0.01,
+      "z": 0.99
+    },
+    {
+      "x": 0.04,
+      "y": -0.02,
+      "z": 0.97
+    },
+    {
+      "x": 0.04,
+      "y": 0,
+      "z": 0.99
+    },
+    {
+      "x": 0.05,
+      "y": -0.05,
+      "z": 1.01
+    }
+  ]
+}
+==================================================
+
+[MQTT] Attempting connection to broker... [CONNECTED]
+----------------------------------------
+
+==================================================
+[TELEMETRY] Seq #2 | State: NORMAL (Normal condition - No external loads)
+--------------------------------------------------
+{
+  "device_id": "ESP32_VIRTUAL_01",
+  "sensor": "ADXL345_Mock",
+  "session_id": "SESSION_2026_01",
+  "sequence": 2,
+  "timestamp": 19704,
+  "sampling_rate_hz": 50,
+  "bridge_state": "HEALTHY",
+  "readings": [
+    {
+      "x": 0.04,
+      "y": 0.01,
+      "z": 0.97
+    },
+    {
+      "x": -0.05,
+      "y": -0.04,
+      "z": 1.01
+    },
+    {
+      "x": 0.05,
+      "y": -0.02,
+      "z": 1.01
+    },
+    {
+      "x": -0.02,
+      "y": -0.07,
+      "z": 1.03
+    },
+    {
+      "x": 0.07,
+      "y": 0.01,
+      "z": 1
+    }
+  ]
+}
+==================================================
+
+==================================================
+[TELEMETRY] Seq #3 | State: NORMAL (Normal condition - No external loads)
+--------------------------------------------------
+{
+  "device_id": "ESP32_VIRTUAL_01",
+  "sensor": "ADXL345_Mock",
+  "session_id": "SESSION_2026_01",
+  "sequence": 3,
+  "timestamp": 21705,
+  "sampling_rate_hz": 50,
+  "bridge_state": "HEALTHY",
+  "readings": [
+    {
+      "x": 0.09,
+      "y": -0.01,
+      "z": 1
+    },
+    {
+      "x": -0.07,
+      "y": 0.06,
+      "z": 0.97
+    },
+    {
+      "x": -0.02,
+      "y": 0.02,
+      "z": 1.02
+    },
+    {
+      "x": 0.09,
+      "y": 0.07,
+      "z": 1.01
+    },
+    {
+      "x": -0.05,
+      "y": 0.06,
+      "z": 1.01
+    }
+  ]
+}
+==================================================
+
+==================================================
+[TELEMETRY] Seq #4 | State: NORMAL (Normal condition - No external loads)
+--------------------------------------------------
+{
+  "device_id": "ESP32_VIRTUAL_01",
+  "sensor": "ADXL345_Mock",
+  "session_id": "SESSION_2026_01",
+  "sequence": 4,
+  "timestamp": 23705,
+  "sampling_rate_hz": 50,
+  "bridge_state": "HEALTHY",
+  "readings": [
+    {
+      "x": -0.07,
+      "y": -0.01,
+      "z": 0.96
+    },
+    {
+      "x": -0.01,
+      "y": -0.03,
+      "z": 0.98
+    },
+    {
+      "x": 0.06,
+      "y": 0.02,
+      "z": 0.96
+    },
+    {
+      "x": -0.08,
+      "y": -0.05,
+      "z": 0.99
+    },
+    {
+      "x": 0.02,
+      "y": 0.05,
+      "z": 1
+    }
+  ]
+}
+==================================================
+
+==================================================
+[TELEMETRY] Seq #5 | State: NORMAL (Normal condition - No external loads)
+--------------------------------------------------
+{
+  "device_id": "ESP32_VIRTUAL_01",
+  "sensor": "ADXL345_Mock",
+  "session_id": "SESSION_2026_01",
+  "sequence": 5,
+  "timestamp": 25706,
+  "sampling_rate_hz": 50,
+  "bridge_state": "HEALTHY",
+  "readings": [
+    {
+      "x": -0.05,
+      "y": -0.04,
+      "z": 1.03
+    },
+    {
+      "x": 0.09,
+      "y": -0.09,
+      "z": 0.96
+    },
+    {
+      "x": 0.03,
+      "y": 0.04,
+      "z": 0.98
+    },
+    {
+      "x": -0.09,
+      "y": -0.02,
+      "z": 0.97
+    },
+    {
+      "x": -0.03,
+      "y": 0.08,
+      "z": 1.02
+    }
+  ]
+}
+==================================================
+
+==================================================
+[TELEMETRY] Seq #6 | State: TRAFFIC (Normal vehicle traffic)
+--------------------------------------------------
+{
+  "device_id": "ESP32_VIRTUAL_01",
+  "sensor": "ADXL345_Mock",
+  "session_id": "SESSION_2026_01",
+  "sequence": 6,
+  "timestamp": 27708,
+  "sampling_rate_hz": 50,
+  "bridge_state": "NORMAL_LOAD",
+  "readings": [
+    {
+      "x": 0.1,
+      "y": -0.34,
+      "z": 0.9
+    },
+    {
+      "x": 0.22,
+      "y": 0.03,
+      "z": 1.16
+    },
+    {
+      "x": 0,
+      "y": -0.23,
+      "z": 0.85
+    },
+    {
+      "x": -0.29,
+      "y": 0.31,
+      "z": 1.01
+    },
+    {
+      "x": -0.32,
+      "y": 0.22,
+      "z": 1.24
+    }
+  ]
+}
+==================================================
+
+[MQTT] Attempting connection to broker... [CONNECTED]
+----------------------------------------
+
+==================================================
+[TELEMETRY] Seq #7 | State: TRAFFIC (Normal vehicle traffic)
+--------------------------------------------------
+{
+  "device_id": "ESP32_VIRTUAL_01",
+  "sensor": "ADXL345_Mock",
+  "session_id": "SESSION_2026_01",
+  "sequence": 7,
+  "timestamp": 29709,
+  "sampling_rate_hz": 50,
+  "bridge_state": "NORMAL_LOAD",
+  "readings": [
+    {
+      "x": -0.03,
+      "y": -0.25,
+      "z": 0.87
+    },
+    {
+      "x": -0.36,
+      "y": -0.05,
+      "z": 0.82
+    },
+    {
+      "x": -0.2,
+      "y": -0.17,
+      "z": 1.2
+    },
+    {
+      "x": 0.07,
+      "y": -0.01,
+      "z": 1.16
+    },
+    {
+      "x": -0.3,
+      "y": -0.22,
+      "z": 0.76
+    }
+  ]
+}
+==================================================
+
+==================================================
+[TELEMETRY] Seq #8 | State: TRAFFIC (Normal vehicle traffic)
+--------------------------------------------------
+{
+  "device_id": "ESP32_VIRTUAL_01",
+  "sensor": "ADXL345_Mock",
+  "session_id": "SESSION_2026_01",
+  "sequence": 8,
+  "timestamp": 31709,
+  "sampling_rate_hz": 50,
+  "bridge_state": "NORMAL_LOAD",
+  "readings": [
+    {
+      "x": 0.23,
+      "y": -0.19,
+      "z": 0.88
+    },
+    {
+      "x": 0.06,
+      "y": -0.08,
+      "z": 0.79
+    },
+    {
+      "x": -0.09,
+      "y": -0.27,
+      "z": 1.06
+    },
+    {
+      "x": -0.05,
+      "y": 0.16,
+      "z": 1.22
+    },
+    {
+      "x": -0.26,
+      "y": -0.29,
+      "z": 1.21
+    }
+  ]
+}
+==================================================
+
+==================================================
+[TELEMETRY] Seq #9 | State: TRAFFIC (Normal vehicle traffic)
+--------------------------------------------------
+{
+  "device_id": "ESP32_VIRTUAL_01",
+  "sensor": "ADXL345_Mock",
+  "session_id": "SESSION_2026_01",
+  "sequence": 9,
+  "timestamp": 33711,
+  "sampling_rate_hz": 50,
+  "bridge_state": "NORMAL_LOAD",
+  "readings": [
+    {
+      "x": -0.23,
+      "y": -0.31,
+      "z": 0.92
+    },
+    {
+      "x": 0.04,
+      "y": 0.29,
+      "z": 1.14
+    },
+    {
+      "x": 0.16,
+      "y": 0.01,
+      "z": 1.22
+    },
+    {
+      "x": 0.14,
+      "y": -0.07,
+      "z": 0.85
+    },
+    {
+      "x": 0.29,
+      "y": -0.03,
+      "z": 1.24
+    }
+  ]
+}
+==================================================
+
+[MQTT] Attempting connection to broker... [CONNECTED]
+----------------------------------------
+
+==================================================
+[TELEMETRY] Seq #10 | State: TRAFFIC (Normal vehicle traffic)
+--------------------------------------------------
+{
+  "device_id": "ESP32_VIRTUAL_01",
+  "sensor": "ADXL345_Mock",
+  "session_id": "SESSION_2026_01",
+  "sequence": 10,
+  "timestamp": 35711,
+  "sampling_rate_hz": 50,
+  "bridge_state": "NORMAL_LOAD",
+  "readings": [
+    {
+      "x": -0.01,
+      "y": -0.31,
+      "z": 1.23
+    },
+    {
+      "x": -0.07,
+      "y": -0.21,
+      "z": 1.13
+    },
+    {
+      "x": 0.12,
+      "y": 0.19,
+      "z": 1.02
+    },
+    {
+      "x": -0.24,
+      "y": -0.4,
+      "z": 0.93
+    },
+    {
+      "x": 0.02,
+      "y": 0.15,
+      "z": 0.84
+    }
+  ]
+}
+==================================================
+
+==================================================
+[TELEMETRY] Seq #11 | State: TRAFFIC (Normal vehicle traffic)
+--------------------------------------------------
+{
+  "device_id": "ESP32_VIRTUAL_01",
+  "sensor": "ADXL345_Mock",
+  "session_id": "SESSION_2026_01",
+  "sequence": 11,
+  "timestamp": 37712,
+  "sampling_rate_hz": 50,
+  "bridge_state": "NORMAL_LOAD",
+  "readings": [
+    {
+      "x": 0.27,
+      "y": -0.23,
+      "z": 1.12
+    },
+    {
+      "x": 0.21,
+      "y": -0.09,
+      "z": 0.93
+    },
+    {
+      "x": 0.13,
+      "y": -0.19,
+      "z": 0.91
+    },
+    {
+      "x": -0.1,
+      "y": 0.34,
+      "z": 0.78
+    },
+    {
+      "x": 0.19,
+      "y": 0.39,
+      "z": 0.92
+    }
+  ]
+}
+==================================================
+
+[MQTT] Attempting connection to broker... [CONNECTED]
+----------------------------------------
+
+==================================================
+[TELEMETRY] Seq #12 | State: TRAFFIC (Normal vehicle traffic)
+--------------------------------------------------
+{
+  "device_id": "ESP32_VIRTUAL_01",
+  "sensor": "ADXL345_Mock",
+  "session_id": "SESSION_2026_01",
+  "sequence": 12,
+  "timestamp": 39987,
+  "sampling_rate_hz": 50,
+  "bridge_state": "NORMAL_LOAD",
+  "readings": [
+    {
+      "x": 0.27,
+      "y": -0.26,
+      "z": 0.8
+    },
+    {
+      "x": 0.38,
+      "y": 0.1,
+      "z": 1.19
+    },
+    {
+      "x": -0.06,
+      "y": -0.1,
+      "z": 0.94
+    },
+    {
+      "x": 0.19,
+      "y": 0.18,
+      "z": 1.19
+    },
+    {
+      "x": -0.36,
+      "y": -0.01,
+      "z": 0.89
+    }
+  ]
+}
+==================================================
+
+[MQTT] Attempting connection to broker... [FAILED] rc=-4 | Retrying in 5 seconds...
+[MQTT] Attempting connection to broker... [CONNECTED]
+----------------------------------------
+
+==================================================
+[TELEMETRY] Seq #13 | State: CRACK/STRESS (Potential stress or structural crack)
+--------------------------------------------------
+{
+  "device_id": "ESP32_VIRTUAL_01",
+  "sensor": "ADXL345_Mock",
+  "session_id": "SESSION_2026_01",
+  "sequence": 13,
+  "timestamp": 60488,
+  "sampling_rate_hz": 50,
+  "bridge_state": "WARNING_STRESS",
+  "readings": [
+    {
+      "x": 0.33,
+      "y": 0.38,
+      "z": 0.78
+    },
+    {
+      "x": 0.36,
+      "y": -0.51,
+      "z": 1.05
+    },
+    {
+      "x": 0.4,
+      "y": -0.58,
+      "z": 1.36
+    },
+    {
+      "x": -0.32,
+      "y": -0.03,
+      "z": 1.18
+    },
+    {
+      "x": -0.35,
+      "y": 0.15,
+      "z": 1.02
+    }
+  ]
+}
+==================================================
+
+==================================================
+[TELEMETRY] Seq #14 | State: CRACK/STRESS (Potential stress or structural crack)
+--------------------------------------------------
+{
+  "device_id": "ESP32_VIRTUAL_01",
+  "sensor": "ADXL345_Mock",
+  "session_id": "SESSION_2026_01",
+  "sequence": 14,
+  "timestamp": 62488,
+  "sampling_rate_hz": 50,
+  "bridge_state": "WARNING_STRESS",
+  "readings": [
+    {
+      "x": -0.12,
+      "y": -0.16,
+      "z": 1.28
+    },
+    {
+      "x": -0.19,
+      "y": 0.59,
+      "z": 1.17
+    },
+    {
+      "x": 0.78,
+      "y": -0.27,
+      "z": 1.11
+    },
+    {
+      "x": -0.59,
+      "y": 0.39,
+      "z": 1.1
+    },
+    {
+      "x": 0.46,
+      "y": -0.21,
+      "z": 1.1
+    }
+  ]
+}
+==================================================
+
+[MQTT] Attempting connection to broker... [CONNECTED]
+----------------------------------------
+
+[MQTT] Attempting connection to broker... [CONNECTED]
+----------------------------------------
+
+==================================================
+[TELEMETRY] Seq #15 | State: CRACK/STRESS (Potential stress or structural crack)
+--------------------------------------------------
+{
+  "device_id": "ESP32_VIRTUAL_01",
+  "sensor": "ADXL345_Mock",
+  "session_id": "SESSION_2026_01",
+  "sequence": 15,
+  "timestamp": 64687,
+  "sampling_rate_hz": 50,
+  "bridge_state": "WARNING_STRESS",
+  "readings": [
+    {
+      "x": 0.22,
+      "y": 0.08,
+      "z": 1.41
+    },
+    {
+      "x": -0.4,
+      "y": 0.7,
+      "z": 1.26
+    },
+    {
+      "x": -0.05,
+      "y": 0.59,
+      "z": 0.8
+    },
+    {
+      "x": 0.74,
+      "y": -0.67,
+      "z": 0.85
+    },
+    {
+      "x": -0.02,
+      "y": -0.27,
+      "z": 0.75
+    }
+  ]
+}
+==================================================
+
+[MQTT] Attempting connection to broker... [CONNECTED]
+----------------------------------------
+
+[MQTT] Attempting connection to broker... [CONNECTED]
+----------------------------------------
+
+[MQTT] Attempting connection to broker... [CONNECTED]
+----------------------------------------
+
+==================================================
+[TELEMETRY] Seq #16 | State: CRACK/STRESS (Potential stress or structural crack)
+--------------------------------------------------
+{
+  "device_id": "ESP32_VIRTUAL_01",
+  "sensor": "ADXL345_Mock",
+  "session_id": "SESSION_2026_01",
+  "sequence": 16,
+  "timestamp": 66688,
+  "sampling_rate_hz": 50,
+  "bridge_state": "WARNING_STRESS",
+  "readings": [
+    {
+      "x": -0.36,
+      "y": 0.44,
+      "z": 0.89
+    },
+    {
+      "x": -0.1,
+      "y": 0.19,
+      "z": 1.14
+    },
+    {
+      "x": 0.45,
+      "y": 0.41,
+      "z": 0.87
+    },
+    {
+      "x": -0.68,
+      "y": -0.15,
+      "z": 1.12
+    },
+    {
+      "x": -0.74,
+      "y": -0.48,
+      "z": 1.46
+    }
+  ]
+}
+==================================================
